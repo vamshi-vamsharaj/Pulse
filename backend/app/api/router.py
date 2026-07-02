@@ -1,14 +1,15 @@
 """Top-level API router.
 
-Aggregates all versioned sub-routers. Authentication, alerts, and admin
-routers are included here as they are implemented in later batches — for
-now this exposes only the health check.
+Aggregates all versioned sub-routers.
 """
 
 from __future__ import annotations
 
 from fastapi import APIRouter
 
+from app.api.admin import router as admin_router
+from app.api.alerts import router as alerts_router
+from app.api.auth import router as auth_router
 from app.config import get_settings
 
 _settings = get_settings()
@@ -24,3 +25,8 @@ async def health_check() -> dict:
         "message": "Service is healthy.",
         "data": {"status": "ok", "environment": _settings.APP_ENV},
     }
+
+
+api_router.include_router(auth_router)
+api_router.include_router(alerts_router)
+api_router.include_router(admin_router)

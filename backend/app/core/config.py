@@ -26,6 +26,9 @@ class Settings(BaseSettings):
     # --- Database ---
     DATABASE_URL: str
 
+    # --- Redis ---
+    REDIS_URL: str = "redis://localhost:6379/0"
+
     # --- JWT ---
     JWT_SECRET_KEY: str
     JWT_ALGORITHM: str = "HS256"
@@ -40,6 +43,31 @@ class Settings(BaseSettings):
 
     # --- Logging ---
     LOG_LEVEL: str = "INFO"
+
+    # --- CoinGecko client ---
+    COINGECKO_BASE_URL: str = "https://api.coingecko.com/api/v3"
+    COINGECKO_TIMEOUT_CONNECT_SECONDS: float = 2.0
+    COINGECKO_TIMEOUT_READ_SECONDS: float = 3.0
+    COINGECKO_MAX_RETRIES: int = 3
+
+    # --- Circuit breaker (CoinGecko client) ---
+    CIRCUIT_BREAKER_FAILURE_THRESHOLD: int = 5
+    CIRCUIT_BREAKER_RESET_SECONDS: int = 60
+
+    # --- Price cache ---
+    PRICE_CACHE_TTL_SECONDS: int = 20
+
+    # --- Alerts ---
+    ALERT_MAX_ACTIVE_PER_USER: int = 20
+    ALERT_EVALUATION_INTERVAL_SECONDS: int = 30
+
+    # --- Pagination ---
+    DEFAULT_PAGE_SIZE: int = 20
+    MAX_PAGE_SIZE: int = 100
+
+    # --- Rate limiting ---
+    RATE_LIMIT_LOGIN_MAX_ATTEMPTS: int = 5
+    RATE_LIMIT_LOGIN_WINDOW_SECONDS: int = 60
 
     @property
     def cors_origins(self) -> list[str]:
